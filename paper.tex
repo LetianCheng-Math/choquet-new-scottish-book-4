@@ -1,0 +1,424 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathptmx,tgtermes}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\definecolor{ink}{HTML}{122E46}
+\definecolor{teal}{HTML}{006860}
+\definecolor{muted}{HTML}{435970}
+\definecolor{brick}{HTML}{9D422D}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Boundary diameters and Hausdorff measure},
+pdfauthor={Letian Cheng},pdfsubject={Choquet's Problem 4 in the New Scottish Book, 1946}}
+\pagestyle{empty}
+\linespread{1.15}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sect}[2]{\par\medskip\phantomsection\addcontentsline{toc}{section}{#1. #2}%
+\noindent{\large\bfseries\color{ink}#1\enspace #2}\par\nobreak}
+\newcommand{\head}[1]{\par\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=2.6em\hangafter=1\makebox[2.6em][l]{\color{teal}#1}#2}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\qe}{\unskip\nobreak\hfill$\square$}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\begin{center}
+{\small\bfseries\color{teal} NEW SCOTTISH BOOK\quad / \quad PROBLEM 4\par}
+\vspace{7pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{ink}Boundary diameters and Hausdorff measure\par}
+\vspace{6pt}
+{\large Letian Cheng\par}
+\vspace{3pt}
+{\small\color{muted}Research draft \enspace$\cdot$\enspace 19 December 2026\par}
+\end{center}
+\noindent{\color{teal}\rule{\linewidth}{0.6pt}}
+\par\noindent
+\textbf{Abstract.}
+In 1946 Gustave Choquet asked whether the sum of squared boundary
+diameters of a fine open cover can be made arbitrarily small on every
+one-dimensional compact metric space. A change of metric on the interval
+gives a negative answer. We prove that in spaces of bounded turning the
+corresponding measure agrees with Hausdorff measure on rectifiable sets.
+Even among compact geodesic Ahlfors $2$-regular spaces of topological
+dimension one, the ratio of the two total measures takes every value in $[0,1]$.
+
+\sect{1}{Choquet's question}
+For a compact metric space $X$, take all finite open covers $\uu$ of mesh
+$\sup_{U\in\uu}\diam U<\eps$. Set
+\[
+ A(\eps)=\inf_{\uu}\sum_{U\in\uu}(\diam\partial_X U)^2,\qquad
+ A(X)=\lim_{\eps\downarrow0}A(\eps).
+\]
+All boundaries are relative to $X$, and $\diam\varnothing=0$. In his entry
+dated 6 July 1946, Choquet [1, 2] asked for $A(X)=0$ whenever $X$ has
+Menger dimension one. The following example gives $A(X)=1$.
+
+\head{Proposition 1.}
+Put $X=[0,1]$ with $d(x,y)=|x-y|^{1/2}$. For $0<\eps<1/2$,
+\[
+                     1-2\eps^2\le A(\eps)\le 1 .
+\]
+
+\head{Proof.}
+The topology is unchanged, so $X$ is compact and one-dimensional.
+If $x\in[\eps^2,1-\eps^2]$ belongs to a cover member $U$, neither endpoint
+of $X$ lies in $U$. Both $[0,x]$ and $[x,1]$ meet $\partial_X U$.
+Hence the ordinary interval hulls of the nonempty boundaries cover
+$[\eps^2,1-\eps^2]$, even if cover members are disconnected. Each hull
+has length $(\diam_d\partial_X U)^2$. This proves the lower bound.
+For the upper bound partition $[0,1]$ into equal intervals of length
+less than $\eps^2$ and enlarge them to relatively open intervals of
+total length arbitrarily close to one, still of length less than $\eps^2$.\qe
+
+\noindent{\small\color{muted}The accompanying Lean 4 proof checks compactness, the small inductive dimension,
+the lower bound for every finite open cover and the negative answer.}
+
+\newpage
+\sect{2}{The measure on rectifiable sets}
+Use the unnormalised Hausdorff measure $\HH^s$ with cost $(\diam U)^s$.
+For $s>0$ and $E\subset X$ put
+\[
+ B^s_X(E)=\lim_{\eps\downarrow0}\inf
+ \left\{\sum_i(\diam\partial_X U_i)^s:
+ E\subset\bigcup_i U_i,\ U_i\text{ open in }X,\ \diam U_i<\eps\right\},
+\]
+allowing countable covers. Compactness gives $B^2_X(X)=A(X)$.
+At fixed mesh the covering infimum is an outer measure. The increasing
+limit as the mesh decreases is an outer measure too, additive on sets at
+positive distance because sufficiently small cover members meet at most
+one of the sets. It is therefore a metric outer measure and all Borel sets
+are measurable. Moreover
+\[
+                         B^s_X(E)\le \HH^s(E).                    \tag{1}
+\]
+Indeed $\diam\partial_X U\le\diam U$, and in the Hausdorff construction
+one can thicken the covering sets to open neighbourhoods within the mesh
+bound, increasing the total cost by an arbitrarily small summable error.
+
+Say $X$ has \emph{bounded turning} with constant $C\ge1$ if every $x,y\in X$
+lie in a connected set of diameter at most $C d(x,y)$. Geodesic spaces
+satisfy this for $C=1$. A set is countably $n$-rectifiable if, up to an
+$\HH^n$-null set, it is covered by countably many Lipschitz images of
+subsets of $\RR^n$.
+
+\head{Theorem 2.}
+If $X$ is a compact metric space of bounded turning and $n\ge1$ an integer,
+then $B^n_X(E)=\HH^n(E)$ for every countably $n$-rectifiable Borel set
+$E\subset X$. The boundaries are taken in the ambient $X$ even when $E$
+has empty interior.
+
+\head{Idea.}
+On an almost isometric chart a finite list of linear functionals detects
+distances to high accuracy. At a density point of the domain we can move
+away in each chosen direction by a chain of short connected sets in $X$.
+The chain forces the boundary of every sufficiently small neighbourhood
+to reach at least as high as the point in that direction.
+
+\head{Setup.}
+Fix $L>1$ and $0<\eta<1$. By Kirchheim's decomposition [3, 4], up to
+a null set $E$ is covered by countably many charts $f:K\to X$ satisfying
+\[
+ L^{-1}\|u-v\|\le d(f(u),f(v))\le L\|u-v\|,\qquad u,v\in K,       \tag{2}
+\]
+where each $K\subset\RR^n$ is compact and the norm may depend on the chart.
+Indeed one may restrict the original maps to bounded pieces, extend each
+to its closure by completeness and decompose the compact images.
+Pick a finite symmetric set $\Lambda$ of dual unit vectors such that
+$\max_{\ell\in\Lambda}\ell(w)\ge(1-\eta)\|w\|$ for every $w$, using
+compactness of the unit sphere. For each $\ell$ choose a unit vector
+$v_\ell$ with $\ell(v_\ell)=1$. For one member of each opposite pair extend
+$\ell\circ f^{-1}$ to an $L$-Lipschitz function on $X$ by
+$g_\ell=\inf_{y\in K}(\ell(y)+L d(\,\cdot\,,f(y)))$. Put $g_{-\ell}=-g_\ell$.
+
+\newpage
+\sect{3}{Forcing the boundary to detect a direction}
+Choose $0<\tau<1/4$ so that $3CL^2\tau<1-\tau$. For $m\ge1$, let
+$K_m$ consist of the points $u\in K$ satisfying
+\[
+ \dist(u+t v_\ell,K)\le\tau t
+ \quad(0<t\le1/m,\ \ell\in\Lambda).                              \tag{3}
+\]
+These sets are compact, and their union contains every Lebesgue density
+point of $K$. Indeed a violation at arbitrarily small scales would give
+a missing ball of radius $\tau t$ inside the ball of radius $(1+\tau)t$
+about $u$. The omitted domain set is null, so its Lipschitz image is
+$\HH^n$-null.
+
+\head{Boundary estimate.}
+Let $U$ be open with $\diam U<(1-\tau)/(Lm)$ and
+$x=f(u)\in U$ for $u\in K_m$. We claim that for each $\ell\in\Lambda$
+there is a point $b\in\partial_X U$ with $g_\ell(b)\ge g_\ell(x)$.
+
+Put $t_j=(1-\tau)^j/m$ for $j\ge0$. Choose $u_j\in K$ within $\tau t_j$
+of $u+t_jv_\ell$, and let $x_j=f(u_j)$. Then
+\[
+ \begin{aligned}
+ g_\ell(x_j)-g_\ell(x)&\ge (1-\tau)t_j,\\
+ d(x_j,x_{j+1})&\le L(\tau t_j+t_j-t_{j+1}+\tau t_{j+1})
+                     \le 3L\tau t_j .
+ \end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[teal!7] (-.25,-.52) rectangle (5.7,1.26);
+\draw[ink,->] (0,0)--(5.35,0) node[below] {$v_\ell$};
+\draw[teal,dashed] (0,0)--(5.12,.74) (0,0)--(5.12,-.45);
+\foreach \a/\b in {4.47/.24,3.42/-.13,2.56/.19,1.92/.03,1.42/-.04,1.11/.11,.85/.04,.63/-.03,.45/.02,.32/.01,.21/-.01,.12/.01}{
+\draw[teal,line width=.5pt] (\a,0) circle[radius={.079*\a}];
+\fill[brick] (\a,\b) circle (1.33pt);}
+\fill[ink] (0,0) circle(1.5pt) node[below] {$u$};
+\node[ink] at (4.47,1.065) {$u_0$};
+\node[muted] at (2.73,-.89) {\small In the normed chart};
+\begin{scope}[shift={(7,0)}]
+\fill[teal!12] (-.4,-.50) rectangle (3.1,1.26);
+\draw[teal,thick] (3.1,-.50)--(3.1,1.26);
+\draw[ink,thick] (0,0)--(.22,.04)--(.44,.03)--(.73,.15)--(1.10,.12)--(1.55,.42)--(2.02,.37)--(2.47,.67)--(3.1,.55)--(3.78,.96)--(4.49,.78);
+\foreach \a/\b in {0/0,.22/.04,.44/.03,.73/.15,1.10/.12,1.55/.42,2.02/.37,2.47/.67,3.78/.96,4.49/.78}
+\fill[ink] (\a,\b) circle (1.42pt);
+\node[below] at (0,0) {$x$};
+\node[below] at (4.49,.78) {$x_0$};
+\node[teal] at (.52,.89) {$U$};
+\node[below left,teal] at (3.08,.10) {$\partial U$};
+\fill[brick] (3.1,.55) circle(2.2pt) node[above left] {$b$};
+\node[muted] at (2.16,-.89) {\small In the ambient metric space};
+\end{scope}
+\end{tikzpicture}
+\par{\small\color{muted}The chart supplies the points. Bounded turning gives connected sets joining them.}
+\end{center}
+Join each consecutive pair by a connected set $D_j$ of diameter at most
+$3CL\tau t_j$. For $y\in D_j$ we have
+\[
+ g_\ell(y)-g_\ell(x)\ge (1-\tau-3CL^2\tau)t_j>0.
+\]
+The union of the $D_j$ together with their limit point $x$ is connected.
+It meets $U$ at $x$ and leaves $U$ since $d(x_0,x)\ge(1-\tau)/(Lm)$
+by (2). Hence it meets $\partial_X U$, proving the claim.
+
+\head{Completion of the proof.}
+For $f(u),f(w)\in U\cap f(K_m)$, choose $\ell$ norming $u-w$ to
+within the factor $1-\eta$. Apply the claim to $\ell$ at $f(u)$
+and to $-\ell$ at $f(w)$. Since the two extensions are negatives of each other, the two boundary
+values give
+\[
+ (1-\eta)\|u-w\|\le\ell(u-w)\le L\diam\partial_X U .
+\]
+By (2), $\diam(U\cap f(K_m))\le L^2(1-\eta)^{-1}\diam\partial_X U$.
+Intersecting covers with this patch and taking the limit gives
+$\HH^n(F)\le (L^2/(1-\eta))^n B^n_X(F)$ for Borel $F\subset f(K_m)$.
+Disjointify the countable list of compact patches by subtracting earlier
+ones. Sum over their intersections with $E$ and use (1) on the null
+remainder. Letting $L\downarrow1$ and $\eta\downarrow0$ proves Theorem 2.\qe
+
+\newpage
+
+\sect{4}{A one-dimensional geodesic space of full cost}
+We next impose metric regularity. A compact metric space $Y$ is
+\emph{Ahlfors $2$-regular} if $\HH^2(B(y,r))$ is bounded above and below
+by fixed positive multiples of $r^2$ for $y\in Y$ and $0<r\le\diam Y$.
+
+\head{Theorem 3.}
+As $Y$ ranges over compact geodesic Ahlfors $2$-regular spaces of
+topological dimension one, $A(Y)/\HH^2(Y)$ ranges over the entire
+interval $[0,1]$. The regularity constants can be chosen uniformly.
+
+\head{The carpet.}
+Use a non-self-similar Sierpi\'nski carpet as in [5]. Starting with the closed unit square, at stage $k\ge1$ subdivide each
+retained square into $m_k^2$ equal squares, where $m_k=2^{k+1}+1$,
+and retain all closed squares except the middle one. Only the interior
+of the middle square is lost. The limit $P$ is compact and nowhere dense.
+In each retained square, the fraction of area surviving forever is at least
+$c=\prod_{k\ge1}(1-m_k^{-2})>0$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,scale=0.90]
+\foreach \a/\lab in {0/1,3.5/2}{
+ \begin{scope}[shift={(\a,0)}]
+ \fill[teal!13] (0,0) rectangle (2,2);
+ \foreach \k in {1,...,4}{
+ \draw[teal!60,very thin] (0.4*\k,0) -- +(0,2) (0,0.4*\k) -- +(2,0);}
+ \ifnum\lab=2
+ \foreach \i in {0,...,4}{\foreach \j in {0,...,4}{
+ \filldraw[fill=white,draw=ink,line width=.32pt]
+ ({0.4*\i+0.17778},{0.4*\j+0.17778}) rectangle ++(0.04444,0.04444);}}
+ \fi
+ \filldraw[fill=white,draw=ink] (0.8,0.8) rectangle (1.2,1.2);
+ \draw[ink] (0,0) rectangle (2,2);
+ \node[font=\small,text=muted] at (1,-.36) {Stage \lab};
+ \end{scope}}
+ \begin{scope}[shift={(7.15,0)}]
+ \fill[teal!13] (0,0) rectangle (3.6,2);
+ \filldraw[fill=white,draw=ink] (1.2,0.4) rectangle (2.4,1.6);
+ \draw[muted,densely dashed] (1.2,1.16)--(2.4,1.16);
+ \draw[brick,very thick] (0.32,1.16)--(1.2,1.16)--(1.2,1.6)--(2.4,1.6)--(2.4,1.16)--(3.28,1.16);
+ \fill[ink] (0.32,1.16) circle(1.8pt) (3.28,1.16) circle(1.8pt);
+ \node[font=\small,text=muted] at (1.8,-.36) {A shortest boundary detour};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+Give $P$ its intrinsic Euclidean length metric $d_P$. Then
+\[
+                 |x-y|\le d_P(x,y)\le 2|x-y| .                     \tag{4}
+\]
+On the straight segment replace each passage through an open hole by
+a shortest boundary arc. For endpoints on adjacent sides the length
+ratio is at most $\sqrt2$, and on opposite sides at most two. Distinct
+holes have disjoint interiors and their boundaries survive. Parametrise
+the replacements at constant speed on the corresponding intervals of
+the unit-speed segment. Replacing finitely many intervals gives
+$2$-Lipschitz curves. These converge uniformly because the remaining
+interval lengths tend uniformly to zero. The limit lies in $P$, proving
+(4). Thus $P$ is a compact length space, hence geodesic.
+
+\head{Regularity.}
+It suffices by (4) to estimate planar area in supremum-norm balls.
+For $0<r\le1$ choose the first level with side $h\le r/16$.
+A parent square containing the point has side $H>r/16$.
+If $H\le r$, the ball contains it up to its edges and thus has surviving
+area at least $cr^2/256$. Otherwise fit a square of side $r$ inside
+the parent and the closed ball, containing the point. Full grid cells in it
+have area at least $(r-2h)^2$. At most one is deleted, so the surviving
+area is at least $c((r-2h)^2-h^2)$. The upper bound is immediate.
+Planar area is proportional to Euclidean $\HH^2$. By (4) the two
+Hausdorff measures on $P$ are comparable. The estimates thus transfer to
+intrinsic balls, with larger radii covered by monotonicity and boundedness.
+The identity from the Euclidean subset to $(P,d_P)$ is Lipschitz, so
+Theorem 2 yields $A(P)=\HH^2(P)>0$.
+
+\newpage
+\sect{5}{A tree of zero cost}
+Start with a segment of length one. At each stage bisect every edge and
+attach two new segments to its midpoint, each as long as one half of the
+old edge. Use the path metric. The finite tree $T_k$ at stage $k$ has
+$4^k$ edges of length $h=2^{-k}$ and degree at most four. Each inclusion
+is isometric. Let $T$ be the completion of the increasing union.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,scale=.87,line cap=round]
+\foreach \a/\k in {0/0,4/1,8/2}{
+\begin{scope}[shift={(\a,0)}]
+\draw[ink,line width=1.25pt] (-1.45,0)--(1.45,0);
+\ifnum\k>0
+ \draw[teal,line width=1.25pt] (0,-1.19)--(0,1.19);
+ \fill[ink] (0,0) circle(1.8pt);
+\fi
+\ifnum\k=2
+ \foreach \b in {1,-1}{
+   \draw[brick,line width=1.25pt] ({.725*\b},-.45)--({.725*\b},.45);
+   \draw[brick,line width=1.25pt] (-.47,{.595*\b})--(.47,{.595*\b});
+   \fill[ink] ({.725*\b},0) circle(1.5pt) (0,{.595*\b}) circle(1.5pt);}
+\fi
+\node[font=\small,text=muted] at (0,-1.56) {$T_{\k}$};
+\end{scope}}
+\end{tikzpicture}
+
+{\small\color{muted}The first three stages. Lengths are intrinsic. The drawings show incidence.}
+\end{center}
+
+\head{Geometry.}
+Collapsing each new branch to its attachment point gives compatible
+$1$-Lipschitz retractions $r_k:T\to T_k$ satisfying
+$d(x,r_k x)\le\sum_{j>k}2^{-j}=h$. Hence $T$ is totally bounded
+and compact. Segments joining approximating pairs in the finite trees
+give segments between arbitrary points by uniform subsequential
+convergence. The four-point tree inequality passes to the completion,
+so $T$ is a real tree.
+
+For each stage-$k$ edge, its closed descendant set consists of the edge,
+all further branches growing from it and their limits. These $4^k$ sets
+cover $T$ and have diameter at most $3h$ by the retraction estimate.
+Nested choices of children determine single points. Push forward the
+uniform product probability on the four choices at each step to a
+probability $\nu$ on $T$. A prescribed prefix of length $k$ has mass
+$4^{-k}=h^2$ and maps into the corresponding descendant set.
+
+\head{Regularity.}
+For $0<r\le1$ take $r/8<h\le r/4$ dyadic. One descendant set
+containing $x$ fits in $B(x,r)$, so its prefix gives mass at least
+$r^2/64$. Each descendant set meeting this ball projects to an edge
+meeting $B_{T_k}(r_k x,r)$. There are at most a fixed number of such
+edges by the degree bound and $r/h<8$. Summing the corresponding prefix
+masses gives $\nu(B(x,r))\le C r^2$ without any disjointness assumption
+on their images. This implies the Hausdorff lower bound by covering
+the ball. For the upper bound refine each of those edges by $j$ stages.
+The $4^j$ descendant sets per edge cost at most
+$4^j(3h\,2^{-j})^2=9h^2$. Let $j\to\infty$. Larger radii follow by
+compactness and monotonicity, since $\diam T\le3$.
+
+\head{The boundary of a pullback.}
+For an open $V\subset T_k$,
+\[
+                    \partial_T(r_k^{-1}V)\subset \partial_{T_k}V .   \tag{5}
+\]
+Indeed, $r_k$ is locally constant off $T_k$. For any such point $x$ the
+ball of radius $d(x,T_k)$ about it has constant projection. For points
+$y$ with $r_k x\ne r_k y$, the finite-tree identity
+\[
+ d(x,y)=d(x,r_kx)+d(r_kx,r_ky)+d(r_ky,y)
+\]
+passes to the limit by approximation. On $T_k$ itself use continuity and
+the fact that $r_k$ fixes $T_k$ pointwise.
+
+\newpage
+\sect{6}{Vanishing, dimension and interpolation}
+\head{Vanishing on $T$.}
+Given $\eps>0$, fix $k$ with $2h<\eps/2$. Subdivide each edge of $T_k$
+into $m$ equal pieces and take the open vertex stars, each consisting of
+a vertex and the interiors of all incident pieces. These stars cover,
+have diameter at most $2h/m$, and number $m4^k+1$. Their inverse images
+have diameter at most $2h+2h/m<\eps$ for large $m$. By (5) their total
+squared boundary cost is at most $(m4^k+1)(2h/m)^2\to0$. Thus $A(T)=0$.
+The same proof works with any exponent $s>1$ and any compact real tree.
+Use the finite subtree spanned by a finite $\eps/8$-net and its nearest
+point projection. The unique arcs give (5) and displacement at most
+$\eps/8$. Subdividing each of the finitely many edges into $m$ equal parts
+gives total cost $O(m^{1-s})$ at fixed $\eps$.
+
+\head{The full range.}
+Identify a corner of a scaled copy of $P$ with an original endpoint of
+a scaled copy of $T$, using the path metric across the joining point $o$.
+On either piece away from $o$ the boundary measure is unchanged. Indeed
+on a subset at positive distance from $o$, every sufficiently fine cover
+member meeting it lies wholly in that piece with the same boundary.
+Exhaust the punctured piece by closed sets at distance at least $1/j$
+from $o$. Both measures vanish on $\{o\}$ by (1).
+
+Given $0<t<1$, scale the pieces to have $\HH^2$-measures $t$ and $1-t$,
+respectively. Both costs scale quadratically. The wedge has $\HH^2=1$
+and $A=t$. The individual spaces give the endpoints. The wedges are
+compact and geodesic. The ball upper bound follows by summing the bounds
+on the two pieces, using a ball at $o$ on the other side. For the lower
+bound use the piece of the centre if its diameter is at least $r/2$,
+with radius $r/2$. Otherwise the other piece has diameter at least $r/2$
+and its open ball about $o$ of radius $r/2$ lies inside the given ball.
+The constants are independent of $t$.
+
+\head{Dimension.}
+All the spaces just used admit maps into finite graphs moving points
+arbitrarily little in a compatible ambient metric. On $T$ use $r_k$.
+Triangulate the square with small mesh and project each closed triangle
+radially to its boundary from an interior point outside $P$, available
+by nowhere density. The projections agree on edges and fix the chosen
+corner. Combine the maps at $o$ for the wedge, using the Euclidean square
+joined to $T$ as ambient space. Pulling back fine open star covers of the
+graphs gives arbitrarily fine open covers of multiplicity at most two.
+Thus the covering dimension is at most one, and is one by connectedness
+and nontriviality. For compact metric spaces this equals the small
+inductive dimension. This finishes Theorem 3.\qe
+
+\medskip
+{\small
+\refitem{[1]}{G. Choquet, \href{https://wmi.uwr.edu.pl/wp-content/uploads/sites/288/2022/11/ksiega_szkocka_1.pdf\#page=5}{\emph{New Scottish Book}}, vol.~I, Problem 4, manuscript p.~4, 6 July 1946.}
+\refitem{[2]}{\href{https://doi.org/10.1007/978-3-319-22897-6_9}{Selected Problems}, in R.~D. Mauldin (ed.), \emph{The Scottish Book}, 2nd ed., 2015, p.~299.}
+\refitem{[3]}{B. Kirchheim, \href{https://doi.org/10.1090/S0002-9939-1994-1189747-7}{Rectifiable metric spaces: local structure and regularity of the Hausdorff measure}, \emph{Proc. Amer. Math. Soc.} \textbf{121} (1994), 113--123.}
+\refitem{[4]}{D. Bate and J. Tak\'a\v c, \href{https://doi.org/10.1515/crelle-2024-0004}{Typical Lipschitz images of rectifiable metric spaces}, \emph{J. Reine Angew. Math.} \textbf{810} (2024), 139--188, Lemma 2.6.}
+\refitem{[5]}{J. M. Mackay, J. T. Tyson and K. Wildrick, \href{https://arxiv.org/abs/1201.3548}{Modulus and Poincar\'e inequalities on non-self-similar Sierpi\'nski carpets}, arXiv:1201.3548.}
+}
+\end{document}
